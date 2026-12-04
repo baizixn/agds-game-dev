@@ -4,7 +4,7 @@
 
 公开预览版 · 0.1.0-preview.8 · bzx
 
-这是在 Codex 中使用的协作工具集。名称中的“公开预览版”表示发布阶段，不是产品名称。此前名称为 AGDS Preview；仓库地址、安装标识 `agds-preview@agds-bzx-preview` 和许可范围保持不变，现有条款中的 AGDS Preview 指同一工具集。
+这是在 Codex 中使用的协作工具集。“公开预览版”表示发布阶段，不是产品名称。此前名称为 AGDS Preview；公开仓现为 `baizixn/agds-game-dev`，原 `baizixn/agds-preview` 地址由 GitHub 跳转到新地址。安装标识 `agds-preview@agds-bzx-preview` 和许可范围保持不变，现有条款中的 AGDS Preview 指同一工具集。
 
 本 Codex 公开预览包含 18 个技能。它们覆盖项目初始化、编排、设计、制作、工程、美术、音频、质量验证、项目记忆、独立评审和能力改进。角色说明随包提供，供分配任务时参考。
 
@@ -21,9 +21,11 @@
 
 ## 下载与安装
 
-Codex 用户在 [0.1.0-preview.8 发行版](https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.8) 下载 `AGDS-GameDev-Collaboration-Codex-0.1.0-preview.8.zip`，并用同页 `SHA256SUMS.txt` 核对完整性。也可把[AI 安装提示词](INSTALL-WITH-AI.txt)交给有本机终端权限的 AI。
+既有版本和下载包保留原内容与校验值，包内旧仓库链接仍可通过跳转使用。维护者不要重新创建同名的 `agds-preview` 仓库，否则旧地址的跳转会失效。
 
-DeepSeek Harness 本轮未更新，继续使用 [Preview.4 的 Harness 包](https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.4)（`0.1.0-preview.4-dsh.1`）；源码和专用安装说明见 [Harness 分支](https://github.com/baizixn/agds-preview/tree/codex/deepseek-harness)。不要将 Codex 安装命令用于 Harness。提交反馈或改动见[贡献说明](CONTRIBUTING.md)。
+Codex 用户在 [0.1.0-preview.8 发行版](https://github.com/baizixn/agds-game-dev/releases/tag/v0.1.0-preview.8) 下载 `AGDS-GameDev-Collaboration-Codex-0.1.0-preview.8.zip`，并用同页 `SHA256SUMS.txt` 核对完整性。也可把[AI 安装提示词](INSTALL-WITH-AI.txt)交给有本机终端权限的 AI。
+
+DeepSeek Harness 本轮未更新，继续使用 [Preview.4 的 Harness 包](https://github.com/baizixn/agds-game-dev/releases/tag/v0.1.0-preview.4)（`0.1.0-preview.4-dsh.1`）；源码和专用安装说明见 [Harness 分支](https://github.com/baizixn/agds-game-dev/tree/codex/deepseek-harness)。不要将 Codex 安装命令用于 Harness。提交反馈或改动见[贡献说明](CONTRIBUTING.md)。
 
 ### Codex
 
@@ -53,7 +55,7 @@ codex plugin list --marketplace agds-bzx-preview --json
 
 ## 反馈与移除
 
-请在 [Issues](https://github.com/baizixn/agds-preview/issues) 反馈，并附 Preview 版本、Codex CLI 版本、复现步骤和实际结果。只提供与问题有关且可分享的日志。
+请在 [Issues](https://github.com/baizixn/agds-game-dev/issues) 反馈，并附 Preview 版本、Codex CLI 版本、复现步骤和实际结果。只提供与问题有关且可分享的日志。
 
 ```powershell
 codex plugin remove agds-preview@agds-bzx-preview
