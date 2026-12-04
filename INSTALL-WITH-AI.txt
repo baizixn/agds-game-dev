@@ -1,0 +1,22 @@
+请帮我在本机安装 AGDS 的 Codex 公开插件。我授权你下载官方公开包并配置这个插件；不修改我的游戏工程，不安装开发私有版。
+
+目标：agds-preview@agds-bzx-preview，版本 0.1.0-preview.5。
+官方仓库：https://github.com/baizixn/agds-preview
+固定版本：https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.5
+安装包：AGDS-Preview-Codex-0.1.0-preview.5.zip
+校验文件：同一 Release 的 SHA256SUMS.txt。
+
+请实际完成安装，而不是只给我命令：
+1. 先检查操作系统、当前 Codex CLI 版本、插件命令是否可用，以及本机已有的 agds-preview 安装和来源。按官方 README 读取并简述 LICENSE.md 的使用范围。该包说明以 Windows PowerShell 为准；其他系统先核对支持情况，不盲套命令。若缺少 CLI、登录或执行权限，清楚告诉我具体缺什么；不要索取密码、令牌或擅自升级整个环境。
+2. 在任何下载、解压、来源注册或插件变更之前先分流：若已是目标版本且安装、启用均正常，直接复用并跳到结果核对；若存在同名自定义来源、正在使用中的任务，或不能确定当前应用配置目录，先暂停询问我。需要更新时，先记录原版本和来源，说明仅替换 AGDS Preview 的影响，保留原安装路径以便恢复；确认无上述冲突后再继续。
+3. 从上述固定 Release 下载 ZIP 和校验文件，实际计算 SHA-256；不匹配就停止。解压到稳定位置下全新、尚不存在的分版本目录（例如 AGDS-Preview-0.1.0-preview.5；已存在时另选新目录），不覆盖原插件目录，保留隐藏目录。找到同时含 README.md、.codex-plugin/plugin.json 和 .agents/plugins/marketplace.json 的根目录，核对插件名和版本。
+4. 使用与当前 Codex 应用相同的配置目录，不要另建配置后宣称应用已安装。先检查 codex plugin marketplace add --help、codex plugin add --help、codex plugin list --help。更新旧版时，只在上述分流已完成后，按官方 README 移除准确匹配的旧 AGDS Preview 插件及市场注册，再从新目录注册安装；原解压目录保留。失败则报告现场并提供原版本恢复方法，不擅自扩大清理。不要删除其他插件、配置、缓存或项目文件，不要下载 Harness 包代替 Codex 包。
+   确认兼容且需要的旧版移除已完成后，从新包根执行：
+   codex plugin marketplace add . --json
+   codex plugin add agds-preview@agds-bzx-preview --json
+   codex plugin list --marketplace agds-bzx-preview --json
+5. 回读实际安装结果，核对名称、版本、installed/enabled 状态和文件路径。不要把“下载成功”当“安装成功”。安装后提醒我新开一个 Codex 会话；只有新会话确认可用技能，才说运行时已加载。不要为了冒烟测试运行 Unity、改工程或触发付费服务。
+6. 最后用中文告诉我：是否安装成功、版本、安装位置、已验证和未验证项，以及怎么开始使用。若工具不可用，明确标注未安装。
+
+新会话的首条试用指令可以是：
+“请使用 AGDS，只读查看当前项目，确认项目根、当前阶段与可用技能，给出一个最小下一步建议。先不要修改文件或运行项目。”
