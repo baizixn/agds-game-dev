@@ -1,8 +1,8 @@
 请帮我在本机安装 “AGDS · AI 游戏开发协作工具”的 Codex 公开插件。我授权你下载官方公开包并配置这个插件；不修改我的游戏工程，不安装开发私有版。
 
 目标：agds-preview@agds-bzx-preview，版本 0.1.0-preview.8。
-官方仓库：https://github.com/baizixn/agds-preview
-固定版本：https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.8
+官方仓库：https://github.com/baizixn/agds-game-dev
+固定版本：https://github.com/baizixn/agds-game-dev/releases/tag/v0.1.0-preview.8
 安装包：AGDS-GameDev-Collaboration-Codex-0.1.0-preview.8.zip
 校验文件：同一 Release 的 SHA256SUMS.txt。
 
