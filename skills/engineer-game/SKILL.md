@@ -13,6 +13,8 @@ The default working method and review connections were approved by the Project O
 
 ## Existing code audit
 
+Before either audit or implementation of Meta Quest / Horizon OS VR or MR work, apply [Meta plugin routing](references/meta-plugin-routing.md). Use the currently installed Meta plugin's verification-first and relevant specialist skills; a generic engine workflow alone does not satisfy this route.
+
 Use [code-quality-audit.md](references/code-quality-audit.md) for an explicitly requested read-only assessment of an existing repository or subsystem, including a pre-handoff audit. Enter this mode before the implementation workflow below. A Candidate acceptance review with an identified deliverable and acceptance criteria belongs to `review-candidate`. If that acceptance packet is incomplete, retain the independent Reviewer's packet rules. An ordinary code audit can use a stated workspace snapshot.
 
 
