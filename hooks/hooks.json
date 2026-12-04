@@ -1,0 +1,19 @@
+{
+  "description": "Optional AGDS routing reminder. Fixed context only; no project inspection, records, network, approvals or tool blocking.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -X utf8 \"${PLUGIN_ROOT}/hooks/session_start.py\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"& python -X utf8 (Join-Path $env:PLUGIN_ROOT 'hooks/session_start.py')\"",
+            "timeout": 5,
+            "additionalContextLimit": 2000,
+            "statusMessage": "Loading AGDS routing guidance"
+          }
+        ]
+      }
+    ]
+  }
+}

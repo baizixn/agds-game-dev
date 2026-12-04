@@ -1,6 +1,6 @@
 {
   "name": "agds-preview",
-  "version": "0.1.0-preview.5",
+  "version": "0.1.0-preview.6",
   "description": "Public preview of AI Game Development Studio.",
   "author": {
     "name": "bzx"
@@ -12,5 +12,6 @@
     "longDescription": "在 Codex 中使用 18 个游戏开发协作技能，覆盖设计、制作、工程、美术、音频、质量验证和独立评审。",
     "developerName": "bzx",
     "category": "Productivity"
-  }
+  },
+  "hooks": "./hooks/hooks.json"
 }

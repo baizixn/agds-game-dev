@@ -1,10 +1,13 @@
 # AGDS Preview
 
-**公开试用 · 0.1.0-preview.5 · bzx**
+**公开试用 · 0.1.0-preview.6 · bzx**
 
 本 Codex 公开预览包含 18 个技能。它们覆盖项目初始化、编排、设计、制作、工程、美术、音频、质量验证、项目记忆、独立评审和能力改进。角色说明随包提供，供分配任务时参考。
 
 ## 本版更新
+
+- 新增可审阅启用的通用任务路由提醒：工作树路径核对、适量分工、单写与交接边界。只注入简短上下文，不实际检查仓库或阻止工具；不默认提供使用统计。
+- Preview.5 的代码审计、集成测试支持继续保留。
 
 - 既有代码只读审计：沿真实入口、配置与失败传播检查问题，并说明证据边界。
 - 正常入口编辑器集成测试：工程与 QA 共用输入到达、产品行为和清理结果的判定约定，附可选 Unity 测试运行器和任务模板。
@@ -12,7 +15,7 @@
 
 ## 下载与安装
 
-Codex 用户在 [Preview.5 Release](https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.5) 下载 `AGDS-Preview-Codex-0.1.0-preview.5.zip`，并用同页 `SHA256SUMS.txt` 核对完整性。也可把[AI 安装提示词](INSTALL-WITH-AI.txt)交给有本机终端权限的 AI。
+Codex 用户在 [Preview.6 Release](https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.6) 下载 `AGDS-Preview-Codex-0.1.0-preview.6.zip`，并用同页 `SHA256SUMS.txt` 核对完整性。也可把[AI 安装提示词](INSTALL-WITH-AI.txt)交给有本机终端权限的 AI。
 
 DeepSeek Harness 本轮未更新，继续使用 [Preview.4 的 Harness 包](https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.4)（`0.1.0-preview.4-dsh.1`）；源码和专用安装说明见 [Harness 分支](https://github.com/baizixn/agds-preview/tree/codex/deepseek-harness)。不要将 Codex 安装命令用于 Harness。提交反馈或改动见[贡献说明](CONTRIBUTING.md)。
 
@@ -30,7 +33,13 @@ codex plugin add agds-preview@agds-bzx-preview --json
 codex plugin list --marketplace agds-bzx-preview --json
 ```
 
-列表中应出现 `agds-preview`，版本为 `0.1.0-preview.5`，安装和启用状态均为真。如果之前装过旧版，请先按下文移除旧插件和旧来源，再从新版目录重新安装。若版本仍不一致，请把 Codex 版本和实际显示的插件版本发给 bzx。
+列表中应出现 `agds-preview`，版本为 `0.1.0-preview.6`，安装和启用状态均为真。如果之前装过旧版，请先按下文移除旧插件和旧来源，再从新版目录重新安装。若版本仍不一致，请把 Codex 版本和实际显示的插件版本发给 bzx。
+
+## 钩子审阅与启用
+
+本包提供一个 `SessionStart` 钩子。安装插件不等于钩子已经获准执行。先查看 [钩子说明](hooks/README.md)，然后在 Codex 桌面 Settings > Hooks / Review hooks，或 CLI 的 `/hooks` 中审阅 `agds-preview@agds-bzx-preview` 来源并决定是否信任。定义或脚本更新后可能需要重新审阅。AI 不得修改信任哈希或绕过审阅。若已有等价全局提醒，可以在 Hooks 界面禁用本插件的重复项，不删除个人配置。
+
+请新开会话检查钩子状态/错误；AI 复述了规则不等于执行证据。使用统计及其启动记账钩子本版仍不提供。
 
 ## 第一次试用 · 首岛渔具棚预制体
 
