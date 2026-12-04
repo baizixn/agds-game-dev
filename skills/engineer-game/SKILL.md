@@ -1,6 +1,6 @@
 ---
 name: engineer-game
-description: Assess, plan, implement, review, and validate game technology while preserving architecture and platform constraints. Use for engine code, gameplay systems, VR interaction, performance, build tooling, technical prototypes, debugging, or implementation reviews tied to an approved project task.
+description: Assess, plan, implement, review, and validate game technology while preserving architecture and platform constraints. Use for engine code, gameplay systems, VR interaction, performance, build tooling, technical prototypes, debugging, read-only code quality audits, or implementation reviews tied to an approved project task.
 ---
 
 # Engineer Game
@@ -10,6 +10,11 @@ description: Assess, plan, implement, review, and validate game technology while
 This `engineer-game` source baseline was approved by the Project Owner on 2026-07-16. The uncertainty-reduction and recipient-use additions were approved on 2026-09-05 after bounded practical evaluation. Engineering task outputs remain Candidates, and plugin version updates, deployment, installation, commits, and pushes still require separate authorization.
 
 The default working method and review connections were approved by the Project Owner for source integration on 2026-10-14 after bounded source review. This adoption does not establish unaided execution, improved game code or installed plugin pickup; those evidence levels remain separate.
+
+## Existing code audit
+
+Use [code-quality-audit.md](references/code-quality-audit.md) for an explicitly requested read-only assessment of an existing repository or subsystem, including a pre-handoff audit. Enter this mode before the implementation workflow below. A Candidate acceptance review with an identified deliverable and acceptance criteria belongs to `review-candidate`. If that acceptance packet is incomplete, retain the independent Reviewer's packet rules. An ordinary code audit can use a stated workspace snapshot.
+
 
 ## Default task entry
 
@@ -46,6 +51,7 @@ A low-risk local task can use a few sentences and its affected caller/regression
 9. Check cancellation, callbacks after object destruction or scene transition, event unsubscription, resource release, retry idempotency, partial failure, and state consistency when asynchronous or lifecycle behavior is relevant. Evaluate external engines, SDKs, plugins, runtime libraries, services, and platform configuration for performance, package, license, compatibility, build, and maintenance risk; stop for Owner approval if they change platform strategy or task scope.
 10. Add observability and proportionate tests before claiming success. Use focused tests for feedback, then cover the affected subsystem and add regression, performance, build, runtime, or device validation according to risk. A local leaf change needs a light impact statement; a shared interface or medium/high-risk change needs an explicit impact list and all callers checked.
    - When the user requests a quick hands-on trial of existing behavior, choose the smallest entry that can answer that request: the normal flow, a shorter entry reusing the real interaction, or an isolated logic test. Inspect the existing startup and callers first; reuse the actual input, behavior implementation and state owner, preserving only the dependencies the target behavior requires. A shorter entry may skip unrelated preparation; do not duplicate a simplified playable system, fabricate identity or authority, or require a live service unrelated to the target. A logic test can answer a logic question, but cannot establish hands-on play. Prefer an already adequate entry over building another; state what was skipped and what remains unverified.
+   - For risk-relevant, repeatable editor integration tests, use [editor-integration-testing.md](references/editor-integration-testing.md). Keep the real input and behavior owners, verify input delivery separately from the product result, and hand raw runtime and cleanup evidence to QA.
 11. Report `implemented`, `static_or_local_verified`, `runtime_verified`, `device_or_player_verified`, and `performance_verified` separately. A missing level remains `not_verified`; do not infer it from another level. Report the technical decision, impact scope, test and performance evidence, risks, temporary-path exit conditions, and unresolved questions.
    - Consider the people configuring, using, debugging, and changing the result when choosing an implementation. Remove observed friction in proportion to its cost; add tools or abstractions only for a concrete need. Leave the smallest useful handoff: how to run or use it, where intended changes belong, key tradeoffs, and how to reproduce or diagnose relevant failures.
 12. Self-review for regressions, performance, maintainability, hidden scope growth, stale evidence, unapproved requirement changes, and project-fact contamination. For material work or an explicit task review requirement, submit a minimum Candidate packet to an independent Reviewer at a coherent delivery checkpoint. Routine bounded repairs retain proportionate checks without a mandatory extra review chain; Reviewer advice is not Project Owner approval.
