@@ -1,11 +1,16 @@
-# AGDS Preview
+# AGDS · AI 游戏开发协作工具
 
-**公开试用 · 0.1.0-preview.7 · bzx**
+**面向 Codex 的专业技能与多 Agent 协作流程**
+
+公开预览版 · 0.1.0-preview.8 · bzx
+
+这是在 Codex 中使用的协作工具集。名称中的“公开预览版”表示发布阶段，不是产品名称。此前名称为 AGDS Preview；仓库地址、安装标识 `agds-preview@agds-bzx-preview` 和许可范围保持不变，现有条款中的 AGDS Preview 指同一工具集。
 
 本 Codex 公开预览包含 18 个技能。它们覆盖项目初始化、编排、设计、制作、工程、美术、音频、质量验证、项目记忆、独立评审和能力改进。角色说明随包提供，供分配任务时参考。
 
 ## 本版更新
 
+- 对外展示名统一为“AGDS · AI 游戏开发协作工具”，用途说明为“面向 Codex 的专业技能与多 Agent 协作流程”。本次仅调整展示与发布说明，既有功能保持不变。
 - Quest / Horizon OS VR、MR 工程任务必须使用当前安装的 Meta 插件验证入口和相关技能；缺少插件会明确提示，普通 Unity 或其他平台任务不受影响。Meta 插件独立安装和升级，本包不捆绑它。详见[接入规则](skills/engineer-game/references/meta-plugin-routing.md)。
 - 新增可审阅启用的通用任务路由提醒：工作树路径核对、适量分工、单写与交接边界。只注入简短上下文，不实际检查仓库或阻止工具；不默认提供使用统计。
 - Preview.5 的代码审计、集成测试支持继续保留。
@@ -16,7 +21,7 @@
 
 ## 下载与安装
 
-Codex 用户在 [Preview.7 Release](https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.7) 下载 `AGDS-Preview-Codex-0.1.0-preview.7.zip`，并用同页 `SHA256SUMS.txt` 核对完整性。也可把[AI 安装提示词](INSTALL-WITH-AI.txt)交给有本机终端权限的 AI。
+Codex 用户在 [0.1.0-preview.8 发行版](https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.8) 下载 `AGDS-GameDev-Collaboration-Codex-0.1.0-preview.8.zip`，并用同页 `SHA256SUMS.txt` 核对完整性。也可把[AI 安装提示词](INSTALL-WITH-AI.txt)交给有本机终端权限的 AI。
 
 DeepSeek Harness 本轮未更新，继续使用 [Preview.4 的 Harness 包](https://github.com/baizixn/agds-preview/releases/tag/v0.1.0-preview.4)（`0.1.0-preview.4-dsh.1`）；源码和专用安装说明见 [Harness 分支](https://github.com/baizixn/agds-preview/tree/codex/deepseek-harness)。不要将 Codex 安装命令用于 Harness。提交反馈或改动见[贡献说明](CONTRIBUTING.md)。
 
@@ -34,7 +39,7 @@ codex plugin add agds-preview@agds-bzx-preview --json
 codex plugin list --marketplace agds-bzx-preview --json
 ```
 
-列表中应出现 `agds-preview`，版本为 `0.1.0-preview.7`，安装和启用状态均为真。如果之前装过旧版，请先按下文移除旧插件和旧来源，再从新版目录重新安装。若版本仍不一致，请把 Codex 版本和实际显示的插件版本发给 bzx。
+列表中应出现 `agds-preview`，版本为 `0.1.0-preview.8`，安装和启用状态均为真。如果之前装过旧版，请先按下文移除旧插件和旧来源，再从新版目录重新安装。若版本仍不一致，请把 Codex 版本和实际显示的插件版本发给 bzx。
 
 ## 钩子审阅与启用
 

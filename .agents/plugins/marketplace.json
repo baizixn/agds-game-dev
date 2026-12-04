@@ -1,7 +1,7 @@
 {
   "name": "agds-bzx-preview",
   "interface": {
-    "displayName": "AGDS Preview by bzx"
+    "displayName": "AGDS · AI 游戏开发协作工具 · bzx"
   },
   "plugins": [
     {
