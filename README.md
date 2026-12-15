@@ -8,6 +8,10 @@
 
 本 Codex 公开预览包含 18 个技能。它们覆盖项目初始化、编排、设计、制作、工程、美术、音频、质量验证、项目记忆、独立评审和能力改进。角色说明随包提供，供分配任务时参考。
 
+[报告问题](https://github.com/baizixn/agds-game-dev/issues/new?template=01-problem.yml) · [建议改进或分享使用效果](https://github.com/baizixn/agds-game-dev/issues/new?template=02-suggestion.yml) · [查看已有反馈](https://github.com/baizixn/agds-game-dev/issues?q=is%3Aissue)
+
+使用 Codex 版时，也可以直接说「帮我把刚才的问题整理成给 AGDS 的反馈，先给我看，暂不提交」。GitHub 反馈公开可见，请先删去项目私密内容和个人信息。
+
 ## 本版更新
 
 - [工程技能](skills/engineer-game/SKILL.md)补充十项游戏代码质量要求，按改动风险选择检查。只改文案时核对实际显示和布局，修改配置引用时追踪到游戏运行时并验证错误处理。
@@ -53,7 +57,7 @@ codex plugin list --marketplace agds-bzx-preview --json
 
 ## 反馈与移除
 
-请在 [Issues](https://github.com/baizixn/agds-game-dev/issues) 反馈，并附 Preview 版本、Codex CLI 版本、复现步骤和实际结果。只提供与问题有关且可分享的日志。
+反馈前可查看[反馈与贡献说明](CONTRIBUTING.md)。如需移除 Codex 预览版，请运行以下命令。
 
 ```powershell
 codex plugin remove agds-preview@agds-bzx-preview

@@ -1,0 +1,31 @@
+name: 报告问题
+description: 安装失败、结果不符合预期、步骤过多，或自动化干扰了操作。
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请省去项目名称、代码、素材、个人路径、账号和密钥，不要粘贴完整日志或对话。
+        写下你遇到的情况就可以了。其余信息知道多少填多少。
+  - type: textarea
+    id: observed
+    attributes:
+      label: 当时想做什么，实际发生了什么？
+      placeholder: 例：只想改一行按钮文字，工具却要求重跑整套交互测试，耽误了交付。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你希望 AGDS 怎么处理？
+      placeholder: 例：先确认文字显示和布局，可能影响交互时再检查操作。
+  - type: input
+    id: version
+    attributes:
+      label: 使用环境和版本
+      placeholder: 例：Codex、AGDS Preview.9、Unity、Windows
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 什么情况下会出现？
+      description: 可以写最短的复现步骤，偶尔发生也欢迎反馈。
