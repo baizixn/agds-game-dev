@@ -13,6 +13,15 @@ from urllib.parse import quote, urlencode, urlsplit, urlunsplit
 FIELDS = ("title", "context", "observed", "expected", "version", "reproduction")
 URL_LIMIT = 1800
 
+# Secondary check on curated text. Project identity still needs human review.
+PRIVATE_DETAIL = re.compile(
+    r"(?<![A-Za-z])[A-Za-z]:[\\/]|/(?:Users|home)/[^/\s]+|\\\\[^\\\s]+\\"
+    r"|[\w.+-]+@[\w.-]+\.[a-z]{2,}"
+    r"|(?:\b(?:password|api[_-]?key|access[_-]?token|secret)|密码|密钥|凭据)\s*[:=：]\s*\S"
+    r"|\b(?:ghp_|github_pat_|sk-)[a-z0-9_-]{12,}|\bBearer\s+[a-z0-9._~-]{8,}",
+    re.IGNORECASE,
+)
+
 
 def repository_url(value):
     if not value or any(char.isspace() for char in value):
@@ -41,6 +50,9 @@ def build_packet(data, repo_url=None):
     data = {key: value.strip() for key, value in data.items()}
     if not data.get("observed"):
         raise ValueError("observed must describe an actual problem or suggestion")
+    for field, value in data.items():
+        if PRIVATE_DETAIL.search(value):
+            raise ValueError(f"Review {field} for private information before preparing feedback")
     title = data.get("title") or "AGDS 反馈：" + data["observed"].splitlines()[0][:70]
     if len(title) > 200 or "\n" in title or "\r" in title:
         raise ValueError("title must be one line of at most 200 characters")
@@ -65,7 +77,7 @@ def build_packet(data, repo_url=None):
               "destination": destination, "title": title, "body": body,
               "mode": mode, "issue_url": url}
     markdown = "# " + title + "\n\n尚未提交。" + ("\n\n反馈仓库：" + destination if destination else "")
-    markdown += "\n\n" + body
+    markdown += "\n\n提交至公开 GitHub 仓库后，正文和提交账号会公开显示。\n\n" + body
     files = {"feedback.md": markdown.encode("utf-8"),
              "packet.json": (json.dumps(packet, ensure_ascii=False, indent=2) + "\n").encode("utf-8")}
     if url:
