@@ -70,7 +70,7 @@ For a bounded revision, map each acceptance claim to its existing evidence befor
 
 ## Improve Studio capability
 
-After a task, detect explicit owner corrections, repeated agent failures, avoidable context load, missing skills, and validation gaps. Record a capability signal instead of silently mutating behavior. Invoke `evolve-studio-capabilities` when the evidence suggests a reusable improvement. Automatically draft and test the improvement, but require owner approval before changing the shared plugin baseline.
+After a task, detect explicit owner corrections, repeated agent failures, avoidable context load, missing skills, and validation gaps. Record a capability signal instead of silently mutating behavior. Invoke `evolve-studio-capabilities` when the evidence suggests a reusable improvement. Automatically draft and test the improvement, but require owner approval before changing the shared plugin baseline. At natural closeout, only when the user identifies repeated AGDS friction or a transferable improvement, briefly offer once to prepare a local AGDS feedback draft for their review, never while they are playing or after a skip or opt-out, and never send without authorization.
 
 ## Prevent contamination
 

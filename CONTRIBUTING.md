@@ -4,11 +4,11 @@
 
 [报告问题](https://github.com/baizixn/agds-game-dev/issues/new?template=01-problem.yml) · [建议改进或分享使用效果](https://github.com/baizixn/agds-game-dev/issues/new?template=02-suggestion.yml) · [查看已有反馈](https://github.com/baizixn/agds-game-dev/issues?q=is%3Aissue)
 
-使用 Codex 版时，也可以直接说「帮我把刚才的问题整理成给 AGDS 的反馈，先给我看，暂不提交」。GitHub 反馈公开可见，请先删去项目私密内容和个人信息。
+使用 Codex 版时，也可以直接说「帮我把刚才的问题整理成给 AGDS 的反馈，先给我看，暂不提交」。草稿默认留在本地。提交到公开仓库后，内容和提交所用的 GitHub 账号都将公开显示。
 
 写一句「当时想做什么，结果怎样」就能开始。版本、复现步骤和改进办法都可以留空。能力缺失、规则带来的额外工作、节省返工的做法都值得记录。已有相同问题时，可以在原讨论下补充不同的条件或结果。
 
-提交前请核对目标仓库、标题和正文。不要上传完整对话、日志、项目代码、未公开素材、个人路径或凭据。AI 整理的草稿仍需本人检查。没有 GitHub 提交权限时，可以保留本地草稿，之后自行转交。详见 [Codex 辅助反馈说明](skills/evolve-studio-capabilities/references/assisted-feedback.md)。
+收到起草邀请时，可以跳过、只在项目中保留，或说「本次会话不再提示」。同意起草只会生成草稿。提交前请核对目标仓库、标题和正文，确认希望公开哪些内容。不要上传完整对话、日志、项目代码、未公开素材、个人路径或凭据。AI 整理的草稿仍需本人检查。没有 GitHub 提交权限时，可以保留本地草稿，之后自行转交。详见 [Codex 辅助反馈说明](skills/evolve-studio-capabilities/references/assisted-feedback.md)。
 
 维护者会先合并重复反馈，区分具体游戏的问题和可复用的改进。对影响开发流程的建议，会对照原做法检查结果质量、返工和时间成本。确认纳入或需要补充信息时，在原讨论中说明。
 

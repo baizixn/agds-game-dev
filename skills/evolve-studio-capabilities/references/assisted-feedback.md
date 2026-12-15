@@ -4,11 +4,10 @@ The member speaks naturally; the Agent prepares the record. Use an Issue for a p
 
 ## Prepare from the conversation
 
-1. Recover the task, observed problem, intended result, and reliably known version. Ask only for missing information that changes the report's meaning or destination. Unknown version/reproduction details do not block feedback.
-2. Summarize into a short title and a minimal abstract report. Exclude game names/design/code/status, private assets, credentials, personal paths and unrelated conversation. Keep original project evidence in the game project; only include approved shareable excerpts or an authorized evidence reference. Do not attach the whole conversation or repository. Do not invent reproduction results or claim the helper redacts sensitive content.
-3. Use the [AGDS Preview repository](https://github.com/baizixn/agds-preview) and its [Issues](https://github.com/baizixn/agds-preview/issues) for AGDS feedback. Use the game project repository for game fixes. If the authorized task names a different destination, resolve that destination before submitting.
-4. For repeat requests, look for a previously prepared packet or confirmed Issue URL in the current task. Reuse it; add new evidence to the existing Issue only when authorized. Searching a remote for duplicates is useful when available, but unavailable search does not block a local draft.
-5. Show the exact destination, title and body in plain language. “帮我反馈” authorizes preparation; it does not silently publish newly assembled private material. Ask to send only if the shown content/destination are not already covered by explicit authorization. Reuse existing authorization for unchanged content and scope.
+1. Respect the user's choice. An offer alone creates no draft. Skip, project-only or silence means no public follow-up on this item. Honor “不再提示” for the rest of this conversation unless reversed. Never change settings or promise cross-session persistence. A later direct request still works.
+2. Before writing anything, reduce the observation to a short title, observable effect and intended result. Use only verified, shareable details. Check every field, including the title. Omit identifiers, personal paths, project names, design, code, assets, credentials, raw logs and conversation excerpts. Leave uncertain details out. Ask only if the meaning or destination is unclear. Never pass raw material to the helper.
+3. Use [AGDS Issues](https://github.com/baizixn/agds-game-dev/issues) for AGDS feedback. Keep game fixes in their own repository. Check current task records for a matching draft or confirmed Issue. Reuse them. Extra comments require their own authorization. Do not send draft text to remote search while preparing it.
+4. “帮我反馈” or accepting an offer permits local preparation. Show the exact destination, title and complete body. Explain that the public Issue will display the submitting GitHub account. Keep that notice outside the Issue text. Send only when explicit authorization covers the displayed destination and content. Reuse an existing approval within scope. If a change falls outside it, show the revised preview and obtain permission first.
 
 ## Optional local helper
 
@@ -27,18 +26,19 @@ When Python 3.11+ is available, the Agent may write curated UTF-8 JSON and run t
 `observed` is required; `title`, `context`, `expected`, `version`, and `reproduction` are optional strings. The Agent authors the JSON from already shareable material. Use a new output directory under the current task's allowed local records, outside the shared plugin source. Do not put game feedback in the AGDS repository.
 
 ```text
-python -X utf8 <this-skill>/scripts/prepare_feedback.py --input <curated.json> --output-dir <new-feedback-directory> --repo-url https://github.com/baizixn/agds-preview
+python -X utf8 <this-skill>/scripts/prepare_feedback.py --input <curated.json> --output-dir <new-feedback-directory>
 ```
 
-Omit `--repo-url` for file-only preparation. The helper writes `feedback.md`, `packet.json` and, when a destination is present, `issue-url.txt`. It accesses no network, credentials, Git state or project files beyond the explicit input. Status is always `prepared`, never `submitted`. The packet digest identifies draft bytes only, not a capability signal/proposal ID.
+By default the helper writes only `feedback.md` and `packet.json`. It runs offline and reports `prepared`. Its digest identifies the draft only. It rejects some obvious credentials, email addresses and personal paths before creating output. It cannot identify every sensitive detail. On rejection, remove private material and review again. Rephrase harmless field-like examples such as “凭据：未配置” as “没有配置凭据”. Apply the same review to manual drafts. Repeating an identical request preserves the files. Use a fresh directory for any change.
 
-For a short report, the Issue URL contains encoded title/body. Do not open it before send authorization: even opening a prefilled URL sends its content to the server. Reports exceeding the conservative 1,800-character URL limit receive a plain form URL; copy the complete title/body from the packet into the form. No text is truncated. Same-input repeat preserves the output; conflicting or incomplete output is refused, requiring a different directory or manual inspection, never automatic deletion.
+Only after sending is authorized, the optional `--repo-url https://github.com/baizixn/agds-game-dev` in a fresh directory can generate `issue-url.txt`. Opening a prefilled link transmits the title and body. For URLs over 1,800 characters, use the plain form link and copy the full approved text from the packet.
 
 ## Submit with existing tools
 
 - After authorization, use an available GitHub connector or the browser's authenticated GitHub Issue form. Respect the user's selected browser. Do not request a password or token in chat.
-- If login is needed, let the member sign in through the normal browser. If access, browser control or network remains unavailable, hand over `feedback.md` with “尚未提交；将此文件转交维护者即可”. Do not claim an automatic background retry or upload.
-- Fill the reviewed content and submit within the authorized scope. Verify the created Issue's canonical URL, title/body and repository before reporting success. Record that confirmed URL and status in the current task's local records. If the click/API response is uncertain, inspect the resulting page or search for that exact report first. If unresolved, report “提交结果待确认” and stop rather than sending a duplicate.
+- If a send was attempted and its outcome is unclear, record “提交结果待确认” with the destination and draft reference in the current task. On return, reconcile that attempt before considering another send. While unresolved, retain the draft and stop, even offline.
+- If login is needed, let the member sign in through the normal browser. If access, browser control or network is unavailable before sending, hand over `feedback.md` with “尚未提交；将此文件转交维护者即可”. Do not claim an automatic background retry or upload.
+- Fill the reviewed content and submit within the authorized scope. Verify the created Issue's canonical URL, title/body and repository before reporting success. Record that confirmed URL and status in the current task's local records. If the click/API response is uncertain, inspect the resulting page or search for that exact report first. Never retry automatically.
 - Do not treat opening a form, a generated link, a screenshot of a draft, or a helper exit code as submission evidence. If the user chooses to submit manually, report a prepared draft until the resulting Issue is independently observed or supplied, with the evidence source stated.
 
 ## Assist an actual contribution
