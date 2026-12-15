@@ -1,0 +1,31 @@
+name: 建议改进或分享使用效果
+description: 缺少的能力、更好的做法，或 AGDS 在游戏开发中帮了什么忙、增加了哪些返工。
+title: "[建议与体验] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        内容会公开。请只写可以分享的通用经验，省去项目名称、代码、素材、个人路径、账号和密钥，不要粘贴完整日志或对话。
+        一次观察也有用，无需先写解决方案或准备代码。
+  - type: textarea
+    id: observed
+    attributes:
+      label: 做什么任务时，哪里省了事或增加了负担？
+      placeholder: 例：策划改了一项掉落配置，导出成功，但进游戏后看到的还是旧数值。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 希望增加、改变或保留什么？
+      placeholder: 例：导出后帮我确认实际运行时读取的数值。
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 试过其他办法吗？效果如何？
+      description: 可写改动前后的区别，说明哪些是实际观察，哪些是设想。
+  - type: input
+    id: version
+    attributes:
+      label: 使用环境和版本
+      placeholder: 例：DeepSeek Harness、AGDS Preview.4、Unity
