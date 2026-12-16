@@ -25,13 +25,15 @@
 
 既有版本和下载包保留原内容与校验值，包内旧仓库链接仍可通过跳转使用。维护者不要重新创建同名的 `agds-preview` 仓库，否则旧地址的跳转会失效。
 
-Codex 用户在 [0.1.0-preview.10 发行版](https://github.com/baizixn/agds-game-dev/releases/tag/v0.1.0-preview.10) 下载 `AGDS-GameDev-Collaboration-Codex-0.1.0-preview.10.zip`，并用同页 `SHA256SUMS.txt` 核对完整性。也可把[AI 安装提示词](INSTALL-WITH-AI.txt)交给有本机终端权限的 AI。
+Codex 用户在 [0.1.0-preview.10 发行版](https://github.com/baizixn/agds-game-dev/releases/tag/v0.1.0-preview.10) 下载 `AGDS-GameDev-Collaboration-Codex-0.1.0-preview.10.zip`，并用同页 `SHA256SUMS.txt` 核对完整性。
+
+把[最新版 AI 安装提示词](https://raw.githubusercontent.com/baizixn/agds-game-dev/main/INSTALL-WITH-AI.txt)的全文复制给有本机终端权限的 AI。它会从官方发行页查找带完整附件的最新 Codex 预览版，默认手动安装一次。想用启动器时，在提示词前加一句「我选择自动更新」「我选择仅提醒」或「我选择锁定版本」。分享时请使用这个链接，旧版本标签下的提示词会保留当时的安装说明。
 
 DeepSeek Harness 本轮未更新，继续使用 [Preview.4 的 Harness 包](https://github.com/baizixn/agds-game-dev/releases/tag/v0.1.0-preview.4)（`0.1.0-preview.4-dsh.1`）；源码和专用安装说明见 [Harness 分支](https://github.com/baizixn/agds-game-dev/tree/codex/deepseek-harness)。不要将 Codex 安装命令用于 Harness。提交反馈或改动见[贡献说明](CONTRIBUTING.md)。
 
 ### 选择安装方式
 
-想用自动更新时，先看[首次安装与旧版迁移](updates/README.md)，按该页操作即可。下方命令和 AI 安装提示词适用于手动安装。两种方式只选一种。
+手动安装和启动器安装只选一种。使用启动器前，请先阅读[首次安装与旧版迁移](updates/README.md)。如果 AI 正在 Codex 内协助你，涉及退出 Codex 的步骤需在保存工作并完全退出后，从独立 PowerShell 窗口完成。
 
 ### Codex 手动安装
 
