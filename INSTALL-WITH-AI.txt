@@ -1,25 +1,38 @@
-请帮我在本机安装 “AGDS · AI 游戏开发协作工具”的 Codex 公开插件。我授权你下载官方公开包并配置这个插件；不修改我的游戏工程，不安装开发私有版。
+请帮我在本机安装或更新「AGDS · AI 游戏开发协作工具」的 Codex 公开版。目标是 agds-preview@agds-bzx-preview。请实际完成能安全执行的步骤，用中文报告结果。
 
-本提示词只授权手动安装。若已使用公开版更新启动器，保留现有来源和模式，参考 updates/README.md，切勿自动卸载或重复注册。
+我授权你从 https://github.com/baizixn/agds-game-dev/releases 获取官方 Codex 包，并为我日常使用的 Codex 安装该插件。默认手动安装一次。只有我明确选择自动更新、仅提醒或锁定版本时，才使用 Windows 启动器。不要改动游戏工程、私有版、其他插件或全局钩子。不要清理缓存，不要替我关闭进程。
 
-目标：agds-preview@agds-bzx-preview，版本 0.1.0-preview.10。
-官方仓库：https://github.com/baizixn/agds-game-dev
-固定版本：https://github.com/baizixn/agds-game-dev/releases/tag/v0.1.0-preview.10
-安装包：AGDS-GameDev-Collaboration-Codex-0.1.0-preview.10.zip
-校验文件：同一 Release 的 SHA256SUMS.txt。
+一、先只读检查
+- 核对 Windows、Python 3.11+、Codex CLI 版本、登录状态、插件命令支持情况和实际配置目录（包括 CODEX_HOME）。其他系统先核对兼容性。缺少环境或权限时说明具体缺项，不索要凭据或擅自升级环境。
+- 查看 codex plugin marketplace list --json 和 codex plugin list --marketplace agds-bzx-preview --json，核对现有版本、启用状态、市场及来源路径。区分首次安装、手动安装和启动器管理的安装。
+- 发现自定义来源、停用、安装中断、来源或配置不明、其他任务仍在工作时，暂停并说明原因，不覆盖、不强行恢复。
+- 已由启动器管理时，保留来源和模式，按原安装的 updates/README.md 操作，跳过第二、三节。不要重复 setup、手动重装或绕过锁定。处于锁定模式时只核对本地状态，不联网。仅在 auto 或 notify 模式下且我明确要求立即更新时，才可在完全退出 Codex 后从原启动器目录用独立 PowerShell 执行 python -B .\updates\preview.py update。无法退出时给出命令，说明尚未更新。
 
-请实际完成安装，而不是只给我命令：
-1. 先检查操作系统、当前 Codex CLI 版本、插件命令是否可用，以及本机已有的 agds-preview 安装和来源。按官方 README 读取并简述 LICENSE.md 的使用范围。该包说明以 Windows PowerShell 为准；其他系统先核对支持情况，不盲套命令。若缺少 CLI、登录或执行权限，清楚告诉我具体缺什么；不要索取密码、令牌或擅自升级整个环境。
-2. 在任何下载、解压、来源注册或插件变更之前先分流：若已是目标版本且安装、启用均正常，直接复用并跳到结果核对；若存在同名自定义来源、正在使用中的任务，或不能确定当前应用配置目录，先暂停询问我。需要更新时，先记录原版本和来源，说明仅替换 AGDS 公开插件的影响，保留原安装路径以便恢复；确认无上述冲突后再继续。
-3. 从上述固定 Release 下载 ZIP 和校验文件，实际计算 SHA-256；不匹配就停止。解压到稳定位置下全新、尚不存在的分版本目录（例如 AGDS-GameDev-Collaboration-0.1.0-preview.10；已存在时另选新目录），不覆盖原插件目录，保留隐藏目录。找到同时含 README.md、.codex-plugin/plugin.json 和 .agents/plugins/marketplace.json 的根目录，核对插件名和版本。
-4. 使用与当前 Codex 应用相同的配置目录，不要另建配置后宣称应用已安装。先检查 codex plugin marketplace add --help、codex plugin add --help、codex plugin list --help。更新旧版时，只在上述分流已完成后，按官方 README 移除准确匹配的旧 AGDS 公开插件及市场注册，再从新目录注册安装；原解压目录保留。失败则报告现场并提供原版本恢复方法，不擅自扩大清理。不要删除其他插件、配置、缓存或项目文件，不要下载 Harness 包代替 Codex 包。
-   确认兼容且需要的旧版移除已完成后，从新包根执行：
-   codex plugin marketplace add . --json
-   codex plugin add agds-preview@agds-bzx-preview --json
-   codex plugin list --marketplace agds-bzx-preview --json
-5. 回读实际安装结果，核对名称、版本、installed/enabled 状态和文件路径。不要把“下载成功”当“安装成功”。安装后提醒我新开一个 Codex 会话；只有新会话确认可用技能，才说运行时已加载。不要为了冒烟测试运行 Unity、改工程或触发付费服务。
-6. 本版附一个可选SessionStart通用路由提醒，没有使用记账钩子。确认包内hooks/hooks.json及hooks/session_start.py存在，解释钩子只提供上下文而非实际拦截。在桌面Settings > Hooks/Review hooks或CLI /hooks指导我查看本插件来源并由我决定信任/禁用；不要代写信任哈希或绕过审阅。已有等价全局提醒时说明可能重复，让我选择是否禁用插件重复项，不改个人全局钩子。新会话应核对宿主钩子执行状态；没有执行证据就明确“触发未验证”，不要让模型复述规则冒充验证。
-7. 最后用中文告诉我：是否安装成功、版本、安装位置、已验证和未验证项，以及怎么开始使用。若工具不可用，明确标注未安装。
+二、为新装或手动版选包
+- 查看官方 Releases 列表（含预发布，排除草稿），不要只查 /releases/latest。仅选标签 v0.1.0-preview.N，N 按整数比较。选择同时有下列两个完整附件的最大 N，固定这次使用的标签并告诉我。无法确认时停止，不猜版本。
+  AGDS-GameDev-Collaboration-Codex-0.1.0-preview.N.zip
+  SHA256SUMS.txt
+- 同版已安装、启用且来源正确时直接核对结果，除非我明确要求迁移到启动器。不要自动降级。阅读所选标签的 README.md 和 LICENSE.md，简述许可范围。
+- 从同一发行页下载这两个附件。实际计算 ZIP 的 SHA-256，与校验文件中该完整文件名唯一对应的值比对。缺失、重复或不符就停止。不要用源码压缩包或 DeepSeek Harness 包替代。
+- 解压到稳定位置下全新的分版本目录，保留隐藏文件。核对 README.md、.codex-plugin/plugin.json 中的插件名和版本、.agents/plugins/marketplace.json 中的市场名和本地来源，以及 skills 目录。任何不一致都停止。
 
-新会话的首条试用指令可以是：
+三、只执行一种安装方式
+- 移除旧版或使用启动器前，需保存工作、完全退出 Codex，再用独立 PowerShell 操作。如果需要执行这两种操作之一，但当前就在 Codex 会话内或无法确认空闲，停在移除或配置启动器之前，给我可直接执行的剩余命令和实际路径，明确哪些步骤未完成。
+- 首次安装跳过移除。升级或迁移旧手动版前，先确认新包完整且下方所选方式的命令和依赖可用，记录原版本、来源和恢复方法，保留原解压目录。仅在确认原来源是官方公开包且可恢复后，按同版 README.md「反馈与移除」移除准确匹配的旧插件和市场注册。
+- 手动安装。先通过 --help 核对命令，从新包根目录依次执行，任一步失败即停。
+  codex plugin marketplace add . --json
+  codex plugin add agds-preview@agds-bzx-preview --json
+- 可选启动器。先核对包内 updates/README.md、PATH 中的 codex.exe 和 codex app 支持。从新包根目录只执行我选的一条，不再手动注册。
+  自动更新    python -B .\updates\preview.py setup auto
+  仅提醒      python -B .\updates\preview.py setup notify
+  锁定版本    python -B .\updates\preview.py setup locked
+  以后用 python -B .\updates\preview.py start "项目完整路径" 启动 Codex。自动更新和仅提醒模式下，每 24 小时最多自动检查一次。直接打开 Codex 原图标不会触发检查。锁定模式不联网检查。不要替我启动项目。
+- 失败时保留现场并说明如何恢复。启动器操作中断时先查 updates/README.md 中的 recover 说明。
+
+四、核对并交付
+- 再次查询 codex plugin list --marketplace agds-bzx-preview --json，核对名称、实际版本、安装与启用状态、来源和路径。报告安装方式、验证结果、未完成项和下一步。仅下载、解压或给出命令时，不能声称安装完成。
+- 核对 hooks/hooks.json 和 hooks/session_start.py。可选的 SessionStart 钩子只提供分工和路径提醒，不拦截操作。请指导我在桌面 Settings > Hooks / Review hooks 或 CLI /hooks 中自行决定是否信任或禁用重复提醒。不要代写信任哈希或绕过审阅。
+- 提醒我新开 Codex 会话核对技能和钩子执行状态。没有新会话证据时，标明运行时加载和钩子触发均未验证。不要运行 Unity、修改项目或调用付费服务来试装。
+
+新会话可以这样试用
 “请使用 AGDS，只读查看当前项目，确认项目根、当前阶段与可用技能，给出一个最小下一步建议。先不要修改文件或运行项目。”
